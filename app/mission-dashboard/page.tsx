@@ -1,5 +1,7 @@
-import MissionControl from '@/common/components/screens/MissionControl';
+import { redirect } from 'next/navigation';
 
 export default function MissionControlPage() {
-  return <MissionControl />;
+  // Redirect to mission mode selection if no mission ID is provided
+  redirect('/mission-mode');
+  return null;
 }

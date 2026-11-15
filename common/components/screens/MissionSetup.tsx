@@ -242,14 +242,15 @@ export default function MissionSetup() {
                   const missionData: MissionCreate = {
                     name: 'Custom Mission',
                     game_mode: 'custom',
-                    difficulty,
                     total_days: duration,
                     crew_count: crewMembers,
-                    starting_water: resources.water,
-                    starting_oxygen: resources.oxygen,
-                    starting_food: resources.food,
-                    starting_energy: resources.energy,
-                    starting_credits: resources.credits,
+                    starting_resources: {
+                      water: resources.water,
+                      oxygen: resources.oxygen,
+                      food: resources.food,
+                      energy: resources.energy,
+                      credits: resources.credits,
+                    },
                   };
                   
                   const result = await createMission(missionData);

@@ -15,6 +15,8 @@ export default function MissionBriefing() {
       const missionData = {
         name: 'Guided Mission',
         game_mode: 'guided',
+        total_days: 30,
+        crew_count: 3,
       };
       
       const result = await createMission(missionData);

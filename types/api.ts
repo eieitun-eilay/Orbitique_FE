@@ -7,6 +7,19 @@ import {
   AdvanceDayResponseSchema
 } from '@/features/mission/schema/mission.schema';
 
+// Core API response schemas
+export const WelcomeResponseSchema = z.object({
+  name: z.string(),
+  version: z.string(),
+  status: z.string(),
+});
+
+export const HealthResponseSchema = z.object({
+  status: z.string(),
+  uptime: z.number(),
+  timestamp: z.string(),
+});
+
 import { 
   BuildRequestSchema, 
   BuildResponseSchema, 
@@ -24,8 +37,8 @@ import {
 } from '@/features/greenhouse/schema/greenhouse.schema';
 
 // Type exports
-// export type WelcomeResponse = z.infer<typeof WelcomeResponseSchema>;
-// export type HealthResponse = z.infer<typeof HealthResponseSchema>;
+export type WelcomeResponse = z.infer<typeof WelcomeResponseSchema>;
+export type HealthResponse = z.infer<typeof HealthResponseSchema>;
 export type MissionCreate = z.infer<typeof MissionCreateSchema>;
 export type MissionDetailResponse = z.infer<typeof MissionDetailResponseSchema>;
 export type BuildRequest = z.infer<typeof BuildRequestSchema>;

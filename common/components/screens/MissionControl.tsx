@@ -1,7 +1,5 @@
 "use client"
-
 import { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
 import { INITIAL_RESOURCES } from '@/common/constants/resources';
 import { calculateDailyConsumption } from '@/common/utils/resourceCalculation';
 import { formatResourceDisplay } from '@/common/utils/resourceDisplay';
@@ -20,9 +18,7 @@ interface ResourceStatus {
   state: 'healthy' | 'warning' | 'critical' | 'unavailable';
 }
 
-export default function MissionControl() {
-  const params = useParams();
-  const missionId = params.missionId as string | undefined;
+export default function MissionControl({ missionId }: { missionId: string }) {
   
   const { data: dashboardData, isLoading, isError, error } = useMissionDashboard(missionId);
   

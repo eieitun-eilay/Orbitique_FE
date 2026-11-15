@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from 'react';
-import { useParams, useSearchParams } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import BuildingCard from '@/common/components/ui/BuildingCard';
 import EnhancedResourceCard from '@/common/components/ui/EnhancedResourceCard';
 import { getResourceState } from '@/common/utils/resourceState';
@@ -20,13 +20,19 @@ export default function BaseManagement() {
   };
   
   const params = useParams();
-  const searchParams = useSearchParams();
-  const searchMissionId = searchParams.get('missionId');
-  const missionId = typeof params.missionId === 'string'
-    ? params.missionId
-    : typeof searchMissionId === 'string'
-      ? searchMissionId
-      : undefined;
+  const [missionId, setMissionId] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    // Get missionId from URL search parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchMissionId = urlParams.get('missionId');
+    
+    if (typeof params.missionId === 'string') {
+      setMissionId(params.missionId);
+    } else if (typeof searchMissionId === 'string') {
+      setMissionId(searchMissionId);
+    }
+  }, [params.missionId]);
   
   const { data: buildings, isLoading, isError, error } = useBuildingList(missionId);
   
