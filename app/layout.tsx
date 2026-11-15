@@ -4,7 +4,7 @@ import Providers from "./providers";
 
 export const metadata: Metadata = {
   title: "TaloTrace",
-  description: "HR and Candidate Interview Platform",
+  description: "ORBITIQUE",
 };
 
 export default function RootLayout({

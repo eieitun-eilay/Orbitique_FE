@@ -1,0 +1,28 @@
+export const BUILDING_TYPES = {
+  SOLAR_PANELS: 'solar-panels',
+  GREENHOUSE: 'greenhouse',
+  WATER_RECLAMATION: 'water-reclamation',
+  OXYGEN_GENERATOR: 'oxygen-generator',
+  HYDROPONICS_BAY: 'hydroponics-bay',
+  BATTERY_STORAGE: 'battery-storage'
+} as const;
+
+export type BuildingType = typeof BUILDING_TYPES[keyof typeof BUILDING_TYPES];
+
+export const BUILDING_COSTS = {
+  [BUILDING_TYPES.SOLAR_PANELS]: 25,
+  [BUILDING_TYPES.GREENHOUSE]: 45,
+  [BUILDING_TYPES.WATER_RECLAMATION]: 35,
+  [BUILDING_TYPES.OXYGEN_GENERATOR]: 40,
+  [BUILDING_TYPES.HYDROPONICS_BAY]: 60,
+  [BUILDING_TYPES.BATTERY_STORAGE]: 30
+} as const;
+
+export const BUILDING_CATEGORIES = {
+  [BUILDING_TYPES.SOLAR_PANELS]: 'energy',
+  [BUILDING_TYPES.GREENHOUSE]: 'life-support',
+  [BUILDING_TYPES.WATER_RECLAMATION]: 'life-support',
+  [BUILDING_TYPES.OXYGEN_GENERATOR]: 'life-support',
+  [BUILDING_TYPES.HYDROPONICS_BAY]: 'resource',
+  [BUILDING_TYPES.BATTERY_STORAGE]: 'energy'
+} as const;

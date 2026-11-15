@@ -1,28 +1,44 @@
-
-export function getApiErrorMessage(
-  error: unknown,
-  fallback = "Something went wrong. Please try again.",
-): string {
-  if (!error) return fallback;
-
-  const response = (error as { response?: { data?: unknown } }).response;
-  const data = response?.data;
-
-  if (data && typeof data === "object") {
-    const { detail, message, error: rawError } = data as {
-      detail?: unknown;
-      message?: unknown;
-      error?: unknown;
-    };
-    if (typeof detail === "string" && detail) return detail;
-    if (typeof message === "string" && message) return message;
-    if (typeof rawError === "string" && rawError) return rawError;
+export class ApiError extends Error {
+  constructor(
+    public message: string,
+    public status: number,
+    public statusText: string,
+    public details?: any
+  ) {
+    super(message);
+    this.name = 'ApiError';
   }
+}
 
-  if (typeof data === "string" && data) return data;
+export function handleApiError(error: any): ApiError {
+  if (error instanceof ApiError) return error;
+  
+  if (error?.response?.data?.message) {
+    return new ApiError(
+      error.response.data.message,
+      error.response.status,
+      error.response.statusText,
+      error.response.data
+    );
+  }
+  
+  if (error?.message) {
+    return new ApiError(
+      error.message,
+      error.status || 500,
+      error.statusText || 'Unknown Error',
+      error
+    );
+  }
+  
+  return new ApiError(
+    'An unknown error occurred',
+    500,
+    'Unknown Error',
+    error
+  );
+}
 
-  const message = (error as { message?: unknown }).message;
-  if (typeof message === "string" && message) return message;
-
-  return fallback;
+export function isApiError(error: any): error is ApiError {
+  return error instanceof ApiError;
 }

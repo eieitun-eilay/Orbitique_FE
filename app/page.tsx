@@ -1,9 +1,6 @@
-import Image from "next/image";
+"use client"
+import HomePage from '@/common/components/screens/HomePage';
 
-export default function Home() {
-  return (
-    <>
-      This is FE Page
-    </>
-  );
+export default function HomePageComponent() {
+  return <HomePage />;
 }

@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const TOKEN_KEY = "hr_token";
+const TOKEN_KEY = "auth_token";
 
 const client = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
@@ -30,8 +30,9 @@ client.interceptors.response.use(
     ) {
       localStorage.removeItem(TOKEN_KEY);
 
-      if (!window.location.pathname.startsWith("/hr/login")) {
-        window.location.href = "/hr/login";
+      // Redirect to login page
+      if (!window.location.pathname.startsWith("/login")) {
+        window.location.href = "/login";
       }
     }
     return Promise.reject(error);

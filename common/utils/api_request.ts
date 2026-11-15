@@ -1,64 +1,50 @@
-import type { AxiosRequestConfig } from "axios";
-import apiClient from "@/common/lib/axios/client";
+import { API_BASE_URL, API_CONFIG } from '@/common/constants/api';
 
-export type RequestConfig = Omit<
-  AxiosRequestConfig,
-  "url" | "method" | "data"
->;
-
-export async function getRequest<T>(
-  url: string,
-  config?: RequestConfig,
+export async function apiRequest<T>(
+  endpoint: string,
+  options: RequestInit = {}
 ): Promise<T> {
-  const response = await apiClient.get<T>(url, config);
-  return response.data;
+  const url = `${API_BASE_URL}${endpoint}`;
+  
+  const defaultOptions: RequestInit = {
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers
+    },
+    ...options
+  };
+  
+  try {
+    const response = await fetch(url, {
+      ...defaultOptions,
+      signal: AbortSignal.timeout(API_CONFIG.TIMEOUT)
+    });
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    return await response.json();
+  } catch (error) {
+    console.error('API request failed:', error);
+    throw error;
+  }
 }
 
-
-export async function postRequest<T, D>(
-  url: string,
-  data: D,
-  config?: RequestConfig,
+export async function apiPost<T>(
+  endpoint: string,
+  data: any
 ): Promise<T> {
-  const response = await apiClient.post<T>(url, data, config);
-  return response.data;
+  return apiRequest<T>(endpoint, {
+    method: 'POST',
+    body: JSON.stringify(data)
+  });
 }
 
-
-export async function putRequest<T, D>(
-  url: string,
-  data: D,
-  config?: RequestConfig,
+export async function apiGet<T>(
+  endpoint: string
 ): Promise<T> {
-  const response = await apiClient.put<T>(url, data, config);
-  return response.data;
-}
-
-
-export async function patchRequest<T, D>(
-  url: string,
-  data: D,
-  config?: RequestConfig,
-): Promise<T> {
-  const response = await apiClient.patch<T>(url, data, config);
-  return response.data;
-}
-
-
-export async function deleteRequest<T = void>(
-  url: string,
-  config?: RequestConfig,
-): Promise<T> {
-  const response = await apiClient.delete<T>(url, config);
-  return response.data;
-}
-
-
-export async function uploadRequest<T>(
-  url: string,
-  formData: FormData,
-  config?: RequestConfig,
-): Promise<T> {
-  const response = await apiClient.post<T>(url, formData, config);
-  return response.data;
+  return apiRequest<T>(endpoint, {
+    method: 'GET'
+  });
 }
